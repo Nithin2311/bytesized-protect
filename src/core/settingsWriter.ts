@@ -18,15 +18,28 @@ export function OUR_URL_PREFIX(port: number): string {
  */
 export function rootToken(root: string): string {
   // One token per folder, however it is spelled: real path (symlinks, Windows 8.3 short names),
-  // lowercased where the file system ignores case (Windows, macOS).
+  // lowercased only when this volume demonstrably ignores case.
   let p = path.resolve(root);
   try {
     p = fs.realpathSync.native(p);
   } catch {
     // folder missing: hash the spelling we were given
   }
-  if (process.platform === 'win32' || process.platform === 'darwin') p = p.toLowerCase();
+  if (volumeIgnoresCase(p)) p = p.toLowerCase();
   return crypto.createHash('sha256').update(p).digest('hex').slice(0, 16);
+}
+
+/** True when a case-swapped spelling of `p` is the same file (same device and inode). */
+export function volumeIgnoresCase(p: string): boolean {
+  const swapped = p.replace(/[A-Za-z]/g, (c) => (c === c.toLowerCase() ? c.toUpperCase() : c.toLowerCase()));
+  if (swapped === p) return false;
+  try {
+    const a = fs.statSync(p, { bigint: true });
+    const b = fs.statSync(swapped, { bigint: true });
+    return a.dev === b.dev && a.ino === b.ino;
+  } catch {
+    return false; // the swapped spelling does not exist: case matters here (or p is missing)
+  }
 }
 
 const OUR_URL_RE = /^http:\/\/127\.0\.0\.1:\d+\/(pretooluse|permissiondenied)(\/[0-9a-f]{16})?$/;

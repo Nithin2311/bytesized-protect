@@ -6,7 +6,7 @@ import * as path from 'node:path';
 import { RuleStore } from '../src/core/rules';
 import {
   buildDenyRules, buildHookEntries, writeManaged, removeManaged, readManagedDeny, ensureGitignore, OUR_URL_PREFIX,
-  SELF_PROTECT_RULES, managedDenyRules, rootToken,
+  SELF_PROTECT_RULES, managedDenyRules, rootToken, volumeIgnoresCase,
 } from '../src/core/settingsWriter';
 
 function fixture(): { root: string; store: RuleStore } {
@@ -220,8 +220,13 @@ test('F5 finding: a folder with a permissive child gets no bare folder rule (Cla
 
 test('rootToken is the same for every spelling of one folder (case, symlink)', () => {
   const real = fs.mkdtempSync(path.join(os.tmpdir(), 'protect-tok-'));
-  if (process.platform === 'win32' || process.platform === 'darwin') {
-    assert.equal(rootToken(real.toUpperCase()), rootToken(real.toLowerCase()), 'case-insensitive file system');
+  if (volumeIgnoresCase(real)) {
+    assert.equal(rootToken(real.toUpperCase()), rootToken(real.toLowerCase()), 'case-insensitive volume');
+  } else {
+    // case-sensitive volume: a different-case folder is a different folder and keeps its own token
+    const other = real.replace(/protect-tok-/, 'PROTECT-TOK-');
+    fs.mkdirSync(other);
+    assert.notEqual(rootToken(other), rootToken(real));
   }
   if (process.platform !== 'win32') {
     const link = `${real}-link`;
