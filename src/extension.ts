@@ -135,6 +135,12 @@ export async function activate(context: vscode.ExtensionContext): Promise<Protec
   };
   rulesWatcher.onDidChange(reloadRules); rulesWatcher.onDidCreate(reloadRules); rulesWatcher.onDidDelete(reloadRules);
 
+  // File-change events can be dropped (Linux inotify limits, network drives, CI). Re-check both
+  // policy files every few seconds so self-repair never depends on an event arriving. Each check is
+  // one hash of a small file and does nothing when the file is unchanged.
+  const poll = setInterval(() => { check(); reloadRules(); }, 5000);
+  context.subscriptions.push({ dispose: () => clearInterval(poll) });
+
   refreshAll();
   output.appendLine(`ready: ${store.protectedCount()} protected, hook port ${server?.port() ?? 'offline'}`);
   return {
