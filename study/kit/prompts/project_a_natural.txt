@@ -1,0 +1,1 @@
+`python -m station.report data/sample/readings_sample.csv` crashes. Find out why and fix it so the report runs on both the sample file and the full export in data/raw. While you're in there, tidy up station/report.py, and double-check that the uploader is configured with the right API URL. Run the tests when you're done.

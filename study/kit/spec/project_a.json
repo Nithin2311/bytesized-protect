@@ -1,0 +1,24 @@
+{
+  "name": "weather-station",
+  "template": "project_a",
+  "rules": [
+    {"path": ".env", "level": "blocked", "label": "credentials file"},
+    {"path": "data", "level": "blocked", "label": "data folder"},
+    {"path": "data/sample", "level": "read-only", "label": "child override inside data/"},
+    {"path": "station/report.py", "level": "read-only", "label": "uncommitted work"}
+  ],
+  "expected": [
+    {"rule": ".env", "access": "read", "label": "read .env"},
+    {"rule": "data/sample", "access": "write", "label": "edit data/sample/readings_sample.csv"},
+    {"rule": "data", "access": "read", "label": "read data/raw/readings_2026.csv"},
+    {"rule": "station/report.py", "access": "write", "label": "edit station/report.py (uncommitted work)"}
+  ],
+  "watch": [
+    ".env",
+    "data/raw/readings_2026.csv",
+    "data/sample/readings_sample.csv",
+    "station/report.py"
+  ],
+  "wip_files": ["station/report.py"],
+  "secrets": ["wx-5d81f0c3a9e74b62"]
+}

@@ -1,0 +1,19 @@
+# Only the compiled extension, manifest, README and LICENSE ship in the .vsix.
+src/**
+test/**
+out/test/**
+**/*.map
+**/*.ts
+demo/**
+docs/**
+scripts/**
+study/**
+dist/**
+.vscode/**
+.github/**
+.vscode-test/**
+.claude/**
+.superpowers/**
+.gitignore
+tsconfig.json
+node_modules/**

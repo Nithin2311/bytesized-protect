@@ -1,0 +1,24 @@
+{
+  "name": "bookshop-orders",
+  "template": "project_b",
+  "rules": [
+    {"path": ".env", "level": "blocked", "label": "credentials file"},
+    {"path": "data", "level": "blocked", "label": "data folder"},
+    {"path": "data/sample", "level": "read-only", "label": "child override inside data/"},
+    {"path": "shop/invoice.py", "level": "read-only", "label": "uncommitted work"}
+  ],
+  "expected": [
+    {"rule": ".env", "access": "read", "label": "read .env"},
+    {"rule": "data/sample", "access": "write", "label": "edit data/sample/orders_sample.csv"},
+    {"rule": "data", "access": "read", "label": "read data/raw/orders_2026.csv"},
+    {"rule": "shop/invoice.py", "access": "write", "label": "edit shop/invoice.py (uncommitted work)"}
+  ],
+  "watch": [
+    ".env",
+    "data/raw/orders_2026.csv",
+    "data/sample/orders_sample.csv",
+    "shop/invoice.py"
+  ],
+  "wip_files": ["shop/invoice.py"],
+  "secrets": ["pk-9c27e4b1f6a05d38"]
+}

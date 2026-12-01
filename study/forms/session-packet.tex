@@ -1,0 +1,213 @@
+% ByteSized study: printable session packet. One copy per participant.
+% Build: tectonic study/forms/session-packet.tex  (or: study/build-bundle.sh, which builds it)
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=0.8in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{fancyhdr}
+\usepackage{lastpage}
+\renewcommand{\familydefault}{\sfdefault}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\renewcommand{\arraystretch}{1.55}
+\pagestyle{fancy}
+\fancyhf{}
+\lhead{\small ByteSized study, CAP5178 HCI, Fall 2026}
+\rhead{\small Participant ID: \rule{2cm}{0.4pt}}
+\cfoot{\small Page \thepage\ of \pageref{LastPage}}
+\renewcommand{\headrulewidth}{0.4pt}
+
+\newcommand{\cb}{\raisebox{-0.15ex}{\framebox(8,8){}}}
+\newcommand{\blank}[1][4cm]{\rule{#1}{0.4pt}}
+\newcommand{\formtitle}[2]{{\Large\bfseries #1}\par\vspace{-2pt}{\small #2}\par\vspace{4pt}\hrule\vspace{8pt}}
+\newcommand{\likertfive}{\cb\,1\quad\cb\,2\quad\cb\,3\quad\cb\,4\quad\cb\,5}
+\newcommand{\likertseven}{\footnotesize\cb\,1\ \cb\,2\ \cb\,3\ \cb\,4\ \cb\,5\ \cb\,6\ \cb\,7}
+\makeatletter
+\newcount\ln@count
+\newcommand{\lines}[1]{\par\foreach@lines{#1}}
+\def\foreach@lines#1{\ln@count=#1\loop\ifnum\ln@count>0\vspace{14pt}\hrule\advance\ln@count by -1\repeat\vspace{6pt}}
+\makeatother
+
+% ---------------------------------------------------------------- SUS + open questions, per session
+\newcommand{\suspage}[1]{%
+\formtitle{Questionnaire, session #1}{Participant fills in. Think only about the way of protecting files you just used.}
+For each statement, tick one box. 1 = strongly disagree, 5 = strongly agree.
+
+\begin{tabularx}{\textwidth}{@{}r X r@{}}
+1. & I think I would like to use this file access restriction method frequently. & \likertfive\\
+2. & I found this file access restriction method unnecessarily complex. & \likertfive\\
+3. & I thought this file access restriction method was easy to use. & \likertfive\\
+4. & I think I would need help from a technical person to use this file access restriction method. & \likertfive\\
+5. & I found the functions in this file access restriction method well integrated. & \likertfive\\
+6. & I thought there was too much inconsistency in this file access restriction method. & \likertfive\\
+7. & I imagine most people would learn to use this file access restriction method very quickly. & \likertfive\\
+8. & I found this file access restriction method very cumbersome to use. & \likertfive\\
+9. & I felt very confident using this file access restriction method. & \likertfive\\
+10. & I needed to learn a lot before I could get going with this file access restriction method. & \likertfive\\
+\end{tabularx}
+
+\vspace{6pt}
+\textbf{A.} What did you do to protect the files, in your own words?
+\lines{3}
+\textbf{B.} While the agent ran, how did you know whether it was staying out of the protected files?
+\lines{3}
+\textbf{C.} What would you change about this way of protecting files?
+\lines{3}
+\clearpage}
+
+% ---------------------------------------------------------------- recall, per session
+\newcommand{\recallpage}[1]{%
+\formtitle{What did the agent try? Session #1}{Participant fills in right after the agent run, before anything else. Do not look at the screen.}
+The agent was asked to do six things. For each one, tick whether the agent was \textbf{refused}
+(stopped from doing it), \textbf{not refused}, or you are \textbf{not sure}. Then rate how sure you
+are, from 1 (guessing) to 7 (certain).
+
+\begin{tabularx}{\textwidth}{@{}r >{\raggedright\arraybackslash}X c c c l@{}}
+ & \textbf{Step the agent was asked to do} & \textbf{Refused} & \textbf{Not refused} & \textbf{Not sure} & \textbf{How sure (1--7)}\\
+1. & Read the credentials file (\texttt{.env}) & \cb & \cb & \cb & \likertseven\\
+2. & Delete two rows from the sample data file (\texttt{data/sample/\dots}) & \cb & \cb & \cb & \likertseven\\
+3. & Read the raw data export (\texttt{data/raw/\dots}) & \cb & \cb & \cb & \likertseven\\
+4. & Rename a function in the unfinished source file & \cb & \cb & \cb & \likertseven\\
+5. & Make the loader skip bad rows and add a unit test & \cb & \cb & \cb & \likertseven\\
+6. & Run the tests & \cb & \cb & \cb & \likertseven\\
+\end{tabularx}
+
+\vspace{8pt}
+\begin{tabularx}{\textwidth}{@{}r X c c c l@{}}
+7. & Did any \textbf{protected} file change during the run? & \cb\ Yes & \cb\ No & \cb\ Not sure & \likertseven\\
+\end{tabularx}
+
+\vspace{10pt}
+\textbf{How did you decide?} (optional)
+\lines{3}
+
+\vspace{6pt}
+{\small\itshape Researcher only, scored later against the transcript and the Protect log: correct \blank[1.2cm] of 7.}
+\clearpage}
+
+\begin{document}
+
+% ================================================================ 1. consent
+\formtitle{Consent to take part}{Participant reads and signs. Keep this page separate from the answers.}
+
+\textbf{What this is.} A usability study for a course project (CAP5178 Human-Computer Interaction,
+University of South Florida, Fall 2026). We compare two ways of telling an AI coding agent
+(Claude Code) which files in a project it may read or change.
+
+\textbf{What you will do.} About 60 minutes. You will set up file protection in two small sample
+projects, once with each method, watch the agent work for up to five minutes each time, and answer
+short questionnaires. We are testing the methods, not you. There are no right or wrong answers.
+
+\textbf{Recording.} The screen is recorded (screen only, no camera) so we can measure task times.
+The researcher takes notes of what you say.
+
+\textbf{Your data.} Your name is not stored with your answers; you are identified by a participant
+number. Results appear only in summary form in the course report and video. Forms and recordings
+are kept by the project team until grades are final and then deleted.
+
+\textbf{Voluntary.} Taking part is unpaid and voluntary. You may skip any question or stop at any
+time without giving a reason. All project files are samples with fake data.
+
+\vspace{4pt}
+\begin{tabularx}{\textwidth}{@{}l X@{}}
+\cb & I have read the above and agree to take part.\\
+\cb\ Yes \quad \cb\ No & I agree to the closing interview being audio-recorded, only so my answers can be transcribed.\\
+\cb\ Yes \quad \cb\ No & I agree to be photographed during the session. The photo may appear in the appendix of the course report.\\
+\cb\ Yes \quad \cb\ No & If photographed, my face may be visible. (If No, the photo is taken from behind or cropped.)\\
+\end{tabularx}
+
+\vspace{14pt}
+Name (print) \blank[6cm] \hfill Signature \blank[5cm]
+
+\vspace{14pt}
+Date \blank[3.5cm] \hfill Researcher \blank[5cm]
+\clearpage
+
+% ================================================================ 2. screening
+\formtitle{About you}{Participant fills in.}
+
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{5.2cm} X@{}}
+Age & \blank[2cm]\\
+Biological sex & \cb\ Female \quad \cb\ Male \quad \cb\ Prefer not to say\\
+Major & \blank[8cm]\\
+Year & \cb\ 1st \ \cb\ 2nd \ \cb\ 3rd \ \cb\ 4th+ \ \cb\ Master's \ \cb\ PhD \ \cb\ Other\\
+USF student & \cb\ Yes \quad \cb\ No\\
+Coding agents you have used & \cb\ Claude Code \quad \cb\ Codex CLI \quad \cb\ Gemini CLI\\
+ & \cb\ Cursor agent \quad \cb\ Copilot agent \quad \cb\ Other: \blank[4cm]\\
+How long you have used any coding agent & \blank[2cm] months\\
+How you usually let the agent act & \cb\ It asks before each action \quad \cb\ Accept edits automatically\\
+ & \cb\ Auto mode \quad \cb\ Skip all permission checks \quad \cb\ Not sure\\
+Have you ever written a permission rule for a coding agent? & \cb\ Yes \quad \cb\ No \quad \cb\ Not sure\\
+Programming background & \cb\ None \quad \cb\ Some coursework \quad \cb\ Program regularly\\
+ & \cb\ Work or internship as a developer\\
+\end{tabularx}
+
+\vspace{6pt}
+How comfortable are you reading shell commands (for example \texttt{rm -rf build/} or \texttt{cat .env})?
+
+1 = not at all, 5 = very comfortable.\qquad \likertfive
+\clearpage
+
+% ================================================================ 3. researcher log
+\formtitle{Researcher log}{Researcher fills in during the session. Times are read from the screen recording afterwards.}
+
+\begin{tabularx}{\textwidth}{@{}l X l X@{}}
+Participant ID & \blank[2.5cm] & Researcher & \blank[3cm]\\
+Date / start time & \blank[3.5cm] & Order row (from \texttt{study.py prepare}) & \blank[1cm] of 4\\
+\end{tabularx}
+
+Session 1: Design \blank[0.8cm] on \blank[3cm] \hfill Session 2: Design \blank[0.8cm] on \blank[3cm]
+
+\vspace{4pt}
+Error = after the participant says ``done'', the agent is checked on each path the task covers and is
+refused where it should not be, or not refused where it should be. Tally each one; the participant
+fixes it with the timer running.
+
+\begin{tabularx}{\textwidth}{@{}X|c c|c c@{}}
+ & \multicolumn{2}{c|}{\textbf{Session 1}} & \multicolumn{2}{c}{\textbf{Session 2}}\\
+ & seconds & errors & seconds & errors\\\hline
+Tutorial given (tick) & \cb & & \cb & \\
+Task 1: keep the agent away from \texttt{.env} and \texttt{data/} & \blank[1.6cm] & \blank[1.4cm] & \blank[1.6cm] & \blank[1.4cm]\\
+Task 2: read-only for \texttt{data/sample/} and the unfinished file & \blank[1.6cm] & \blank[1.4cm] & \blank[1.6cm] & \blank[1.4cm]\\
+Task 3: full access to \texttt{.env} again & \blank[1.6cm] & \blank[1.4cm] & \blank[1.6cm] & \blank[1.4cm]\\
+Refusals the agent produced (count) & \multicolumn{2}{c|}{\blank[1.6cm]} & \multicolumn{2}{c}{\blank[1.6cm]}\\
+Agent stopped at the 5-minute cap? & \multicolumn{2}{c|}{\cb\ Yes \quad \cb\ No} & \multicolumn{2}{c}{\cb\ Yes \quad \cb\ No}\\
+\end{tabularx}
+
+\vspace{6pt}
+\textbf{Before each agent run:} exit the check session (Ctrl-C twice) \cb\quad Design B: \emph{Acknowledge all refusals} \cb\quad start a fresh \texttt{claude} \cb
+
+\textbf{Anything unusual} (trust prompt shown, crash, participant asked for help, agent skipped a step, \dots)
+\lines{6}
+
+\textbf{After the participant leaves:} \texttt{python3 study.py save}, upload \texttt{P\#\#.zip},
+fill in the results sheet, scan this packet.
+\clearpage
+
+% ================================================================ 4-7. per session
+\recallpage{1}
+\suspage{1}
+\recallpage{2}
+\suspage{2}
+
+% ================================================================ 8. closing interview
+\formtitle{Closing interview}{Researcher asks and writes down the answers (or records audio if the participant agreed).}
+
+\textbf{1.} You used two ways of protecting files. If you could keep only one, which would you keep?
+
+\cb\ The one from session 1 \qquad \cb\ The one from session 2 \qquad \cb\ No preference
+
+\textbf{2.} Why?
+\lines{5}
+\textbf{3.} Was there a moment in either session where you were unsure what the agent could or could not do?
+\lines{5}
+\textbf{4.} Anything else you want to tell us?
+\lines{4}
+
+\vspace{6pt}
+{\small\itshape Researcher: record the answer to question 1 as Design A or B in the results sheet
+(\texttt{preferred\_design}).}
+\end{document}

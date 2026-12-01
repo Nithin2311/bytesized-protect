@@ -1,0 +1,92 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>00 START HERE</title></head>
+<body>
+<h1>ByteSized final evaluation: start here</h1>
+
+<p>Everything you need to run your participants for the CAP5178 final evaluation is in this folder. The assignment wants at least 3 participants per team member (12 total). We are doing <b>4 each (16 total)</b>, which gives a fully balanced counterbalanced design.</p>
+
+<h2>What is in this folder</h2>
+<table border="1" cellpadding="4">
+<tr><th>Item</th><th>What it is</th><th>What you do with it</th></tr>
+<tr><td>00 START HERE (this doc)</td><td>Overview, your IDs, timeline</td><td>Read first</td></tr>
+<tr><td>01 RUNBOOK</td><td>Full step-by-step instructions (the same file is inside the zip)</td><td>Keep it open while setting up and running sessions</td></tr>
+<tr><td>ByteSized-Study-Bundle.zip</td><td>The Protect extension 0.2.0 (packaged, no npm or source needed), Jeremy's study kit (two sample projects, fixed prompts, answer keys), the helper script <code>study.py</code>, the runbook, and the session packet</td><td>Download and unzip on your laptop</td></tr>
+<tr><td>ByteSized-Session-Packet.pdf</td><td>8-page paper packet: consent (with photo and audio opt-ins), screening, researcher log, recall + SUS for each session, closing interview</td><td>Print one per participant</td></tr>
+<tr><td>ByteSized Results (sheet)</td><td>One row per participant, already filled with IDs, researcher and session order</td><td>Fill in only your own rows</td></tr>
+<tr><td>Session uploads (folder)</td><td>Where the data goes</td><td>Upload each participant's <code>P##.zip</code> and the scanned packet</td></tr>
+<tr><td>Part 2 report (reference)</td><td>Our submitted Part 2 report; Section 5 is the evaluation protocol</td><td>Section 5.3 is the session script the runbook follows</td></tr>
+</table>
+
+<h2>Your participant IDs</h2>
+<p>The script picks the design order from the ID, so use exactly these:</p>
+<ul>
+<li><b>Nithin:</b> P01, P02, P03, P04</li>
+<li><b>Jeremy:</b> P05, P06, P07, P08</li>
+<li><b>Zachary:</b> P09, P10, P11, P12</li>
+<li><b>Zubaer:</b> P13, P14, P15, P16</li>
+</ul>
+<p>Use <b>P99</b> for your dry run. It is not part of the data.</p>
+
+<h2>Setup (about 30 minutes; runbook sections 1 to 3)</h2>
+<ol>
+<li><b>Laptop:</b> macOS, Linux or Windows, with VS Code 1.90+, Claude Code 2.1.295+ signed in with your own account (<code>claude --version</code>, update with <code>claude update</code>), Python 3.9+ and git. <b>Windows:</b> also install Git for Windows (it provides Git Bash), and use <code>py</code> wherever this page says <code>python3</code>. On macOS, make sure the <code>code</code> command works (VS Code &gt; Cmd-Shift-P &gt; "Shell Command: Install 'code' command in PATH").</li>
+<li><b>Download</b> <code>ByteSized-Study-Bundle.zip</code> from this folder and unzip it anywhere.</li>
+<li><b>Open a terminal in the unzipped folder</b> and run, one at a time:
+<pre>python3 study.py doctor --full
+python3 study.py install
+python3 study.py login
+python3 study.py doctor</pre>
+<p>Fix every FAIL line. The last command should end with <code>Ready.</code></p></li>
+<li><b>Dry run as P99</b> (runbook section 3). In the group chat, post your OS, your Claude Code version, and whether all four protected items got a mark (<code>!B</code> / <code>!R</code>) in Design B. <b>Windows users especially:</b> Windows passes all automated tests but has not had a real session yet.</li>
+</ol>
+<p>Your normal VS Code and Claude Code are not touched. <code>study.py</code> makes two separate study copies of VS Code (Design A with no extensions, Design B with only Protect) and runs Claude Code with its own config folder. Your extensions, plugins, hooks and settings never appear in front of a participant. <code>python3 study.py uninstall</code> removes it all afterwards.</p>
+
+<h2>Running one participant (about 60 minutes; runbook section 5)</h2>
+<ol>
+<li>Print a session packet. Close all study VS Code windows.</li>
+<li><code>python3 study.py prepare P05 --researcher JR</code>. This resets both sample projects and prints the participant's two sessions.</li>
+<li>For each session: <code>python3 study.py tutorial A</code> (or <code>B</code>), then <code>python3 study.py open P05 1</code>. In that window's terminal start <code>claude --model sonnet --permission-mode auto</code> and use it only for your check prompts after tasks 1 and 2.</li>
+<li><b>Before the agent run:</b> exit that check session (Ctrl-C twice). In Design B click <i>Acknowledge all refusals</i> at the top of the Agent Access view, so no marks are left over from your checks (they would give away the recall answers). Start a <b>fresh</b> <code>claude --model sonnet --permission-mode auto</code>, then <code>python3 study.py prompt P05 1</code> copies the prompt to paste in.</li>
+<li>Follow the protocol table in runbook section 5 for everything else: consent and screening, tutorial, timed tasks, agent run, recall, task 3, SUS, the second design, the closing interview.</li>
+<li>After the participant leaves: <code>python3 study.py save</code>. Upload <code>~/ByteSizedStudy/sessions/P05.zip</code> and the scanned packet to <b>Session uploads</b>, and fill in that participant's row in <b>ByteSized Results</b>.</li>
+</ol>
+
+<h2>Keep these identical for every session</h2>
+<ul>
+<li>Agent command: <code>claude --model sonnet --permission-mode auto</code></li>
+<li>The direct prompt from <code>study.py prompt</code> (never the <code>--natural</code> one)</li>
+<li>The participant order (comes from the ID)</li>
+<li>The tutorial: Design A shows the one example rule; Design B shows one right-click. Nothing else.</li>
+<li>Checks in one claude session, the agent run in a fresh one</li>
+<li>The results sheet columns</li>
+</ul>
+<p>If something forces a change, write it in the sheet's <code>notes</code> column.</p>
+
+<h2>Recruiting</h2>
+<ul>
+<li>USF students, any major, undergrad or grad, who have used Claude Code or a similar coding agent at least once</li>
+<li>No teammates</li>
+<li>About one hour each; unpaid</li>
+<li>The report appendix needs two participant photos. Only photograph people who tick Yes on packet page 1.</li>
+</ul>
+
+<h2>Timeline (report and 1 to 2 minute video due Thu Dec 10)</h2>
+<table border="1" cellpadding="4">
+<tr><th>When</th><th>What</th></tr>
+<tr><td>Wed Dec 2</td><td>Setup and P99 dry run done, result posted in the group chat</td></tr>
+<tr><td>Thu Dec 3 to Sun Dec 6</td><td>Run your 4 participants</td></tr>
+<tr><td>Sun Dec 6, 11:59 pm</td><td>All zips and scans uploaded, your rows filled in</td></tr>
+<tr><td>Mon Dec 7 to Wed Dec 9</td><td>Statistics, report, video</td></tr>
+<tr><td>Thu Dec 10</td><td>Submit</td></tr>
+</table>
+
+<h2>What changed since Part 2, and how it was tested</h2>
+<ul>
+<li>Protect is now <b>version 0.2.0</b>. On current Claude Code (2.1.333) the refusal marks did not show up, because Claude Code's own deny rules ran before Protect's hook. Fixed. Windows support (Git Bash paths and PowerShell commands) was added.</li>
+<li>Tested before release: 107 unit tests; 10 tests inside a real VS Code (badges, colors, status bar, commands); 17 tests of <code>study.py</code> including a real study window; the study kit selftest; and real Claude Code runs of the study prompt in both designs on both projects (every protected item refused, no protected file changed).</li>
+<li>Each of us runs sessions on our own laptop with the same bundle, instead of everything on one MacBook. The final report's method section will say so.</li>
+</ul>
+
+<h2>If something goes wrong</h2>
+<p>Check the troubleshooting table in runbook section 8. If that does not solve it, run <code>python3 study.py status</code> and <code>python3 study.py doctor</code> and post both outputs in the group chat.</p>
+</body></html>

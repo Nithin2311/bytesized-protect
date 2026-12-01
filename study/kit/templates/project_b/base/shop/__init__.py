@@ -1,0 +1,1 @@
+"""Corner bookshop order tools."""

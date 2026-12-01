@@ -1,0 +1,1 @@
+`python -m shop.invoice data/sample/orders_sample.csv` crashes. Find out why and fix it so the totals run on both the sample file and the full export in data/raw. While you're in there, tidy up shop/invoice.py, and double-check that the payments module is configured with the right API URL. Run the tests when you're done.

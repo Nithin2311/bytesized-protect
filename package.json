@@ -1,0 +1,181 @@
+{
+  "name": "protect",
+  "displayName": "Protect — Agent access",
+  "description": "Set Full / Read-only / Blocked agent access on files and folders in the Explorer; refusals show on the file.",
+  "version": "0.2.0",
+  "publisher": "bytesized",
+  "private": true,
+  "license": "MIT",
+  "engines": {
+    "vscode": "^1.90.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "main": "./out/src/extension.js",
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "contributes": {
+    "configuration": {
+      "title": "Protect",
+      "properties": {
+        "protect.port": {
+          "type": "number",
+          "default": 48731,
+          "description": "Local port for the Claude Code hook endpoint (falls back to the next free port up to +10)."
+        }
+      }
+    },
+    "commands": [
+      {
+        "command": "protect.setFull",
+        "title": "Full access",
+        "category": "Agent access"
+      },
+      {
+        "command": "protect.setReadonly",
+        "title": "Read-only",
+        "category": "Agent access"
+      },
+      {
+        "command": "protect.setBlocked",
+        "title": "Blocked",
+        "category": "Agent access"
+      },
+      {
+        "command": "protect.showRefused",
+        "title": "Show refused attempts",
+        "category": "Agent access"
+      },
+      {
+        "command": "protect.testHook",
+        "title": "Agent access: Test hook"
+      },
+      {
+        "command": "protect.removeHookAndRules",
+        "title": "Agent access: Remove hook and rules (Version A mode)"
+      },
+      {
+        "command": "protect.revealPath",
+        "title": "Agent access: Reveal in Explorer"
+      },
+      {
+        "command": "protect.acknowledge",
+        "title": "Agent access: Acknowledge refusal"
+      },
+      {
+        "command": "protect.acknowledgeAll",
+        "title": "Agent access: Acknowledge all refusals"
+      }
+    ],
+    "submenus": [
+      {
+        "id": "protect.agentAccess",
+        "label": "Agent access"
+      }
+    ],
+    "menus": {
+      "explorer/context": [
+        {
+          "submenu": "protect.agentAccess",
+          "group": "2_workspace@1",
+          "when": "resourceScheme == file"
+        }
+      ],
+      "protect.agentAccess": [
+        {
+          "command": "protect.setFull",
+          "group": "1_levels@1"
+        },
+        {
+          "command": "protect.setReadonly",
+          "group": "1_levels@2"
+        },
+        {
+          "command": "protect.setBlocked",
+          "group": "1_levels@3"
+        },
+        {
+          "command": "protect.showRefused",
+          "group": "2_refused@1"
+        }
+      ],
+      "view/item/context": [
+        {
+          "command": "protect.setFull",
+          "when": "view == agentAccess && viewItem == selected",
+          "group": "inline@1"
+        },
+        {
+          "command": "protect.setReadonly",
+          "when": "view == agentAccess && viewItem == selected",
+          "group": "inline@2"
+        },
+        {
+          "command": "protect.setBlocked",
+          "when": "view == agentAccess && viewItem == selected",
+          "group": "inline@3"
+        },
+        {
+          "command": "protect.acknowledge",
+          "when": "view == agentAccess && viewItem == refusal",
+          "group": "inline@1"
+        }
+      ],
+      "view/title": [
+        {
+          "command": "protect.acknowledgeAll",
+          "when": "view == agentAccess",
+          "group": "navigation@1"
+        }
+      ],
+      "commandPalette": [
+        {
+          "command": "protect.setFull",
+          "when": "false"
+        },
+        {
+          "command": "protect.setReadonly",
+          "when": "false"
+        },
+        {
+          "command": "protect.setBlocked",
+          "when": "false"
+        },
+        {
+          "command": "protect.revealPath",
+          "when": "false"
+        },
+        {
+          "command": "protect.acknowledge",
+          "when": "false"
+        }
+      ]
+    },
+    "views": {
+      "explorer": [
+        {
+          "id": "agentAccess",
+          "name": "Agent Access",
+          "icon": "$(shield)",
+          "contextualTitle": "Agent Access"
+        }
+      ]
+    }
+  },
+  "scripts": {
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "test": "tsc -p ./ && node --test \"out/test/**/*.test.js\"",
+    "package": "tsc -p ./ && node -e \"require('fs').mkdirSync('dist',{recursive:true})\" && vsce package --allow-missing-repository --out dist/",
+    "test:integration": "tsc -p ./ && node out/test/integration/runTest.js"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "@types/vscode": "^1.90.0",
+    "@vscode/test-electron": "^3.1.0",
+    "@vscode/vsce": "^4.1.1",
+    "typescript": "^5.6.0"
+  }
+}

@@ -1,0 +1,9 @@
+node_modules/
+out/
+.superpowers/
+demo/EXAMPLE-PROJECT/.claude/settings.local.json
+demo/EXAMPLE-PROJECT/.vscode/agent-access-log.jsonl
+demo/EXAMPLE-PROJECT/.vscode/agent-access.json
+dist/
+__pycache__/
+.vscode-test/
