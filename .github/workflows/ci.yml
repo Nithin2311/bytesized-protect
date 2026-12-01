@@ -47,11 +47,13 @@ jobs:
         if: runner.os != 'Linux'
         env:
           BYTESIZED_GUI_TEST: "1"
+          BYTESIZED_CODE_ARGS: "--no-sandbox --disable-gpu-sandbox"
         run: python study/test_study.py
       - name: study.py tests (virtual display)
         if: runner.os == 'Linux'
         env:
           BYTESIZED_GUI_TEST: "1"
+          BYTESIZED_CODE_ARGS: "--no-sandbox --disable-gpu-sandbox"
         run: xvfb-run -a python study/test_study.py
       - uses: actions/upload-artifact@v4
         if: runner.os == 'Windows'
@@ -73,6 +75,7 @@ jobs:
     runs-on: ${{ matrix.os }}
     env:
       ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+      BYTESIZED_CODE_ARGS: "--no-sandbox --disable-gpu-sandbox"
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4

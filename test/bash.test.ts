@@ -83,9 +83,10 @@ test('flags are not paths and tee writes', () => {
 });
 
 test('absolute and home paths resolve', () => {
-  const t = extractBashTargets('cat /w/.env ~/x.txt', cwd);
-  has(t.reads, '/w/.env');
-  assert.ok(t.reads.some((p) => p.endsWith('/x.txt') && !p.includes('~')));
+  // a multi-letter first segment: on Windows a single letter (/w/...) is a Git Bash drive (W:)
+  const t = extractBashTargets('cat /abs/w/.env ~/x.txt', cwd);
+  has(t.reads, '/abs/w/.env');
+  assert.ok(t.reads.some((p) => p.endsWith(`${nodePath.sep}x.txt`) && !p.includes('~')));
 });
 
 // --- hardening after security review (2026-11-10) ---

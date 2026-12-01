@@ -294,7 +294,9 @@ def launch(design: str, folder: Path) -> None:
     data, ext = instance_dirs(design)
     if not data.is_dir():
         die("the study copies of VS Code are not installed yet. Run: study.py install")
-    cmd = [code, *code_args(design), "--new-window", str(folder)]
+    # CI runners need e.g. --no-sandbox --disable-gpu-sandbox (as @vscode/test-electron passes)
+    extra = os.environ.get("BYTESIZED_CODE_ARGS", "").split()
+    cmd = [code, *code_args(design), *extra, "--new-window", str(folder)]
     kw = {"stdout": subprocess.DEVNULL, "stderr": subprocess.DEVNULL, "env": study_env()}
     if platform.system() != "Windows":
         kw["start_new_session"] = True

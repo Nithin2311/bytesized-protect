@@ -162,10 +162,13 @@ test('policy files are always in the managed deny list', () => {
 
 test('glob metacharacters in paths are escaped', () => {
   const { root, store } = fixture();
-  fs.writeFileSync(path.join(root, 'weird[1]*.txt'), 'x');
-  store.set('weird[1]*.txt', 'blocked');
+  // '*' is not allowed in Windows file names; brackets are
+  const name = process.platform === 'win32' ? 'weird[1].txt' : 'weird[1]*.txt';
+  const want = process.platform === 'win32' ? 'Read(/weird\\[1\\].txt)' : 'Read(/weird\\[1\\]\\*.txt)';
+  fs.writeFileSync(path.join(root, name), 'x');
+  store.set(name, 'blocked');
   const deny = buildDenyRules(store, root);
-  assert.ok(deny.includes('Read(/weird\\[1\\]\\*.txt)'), deny.join(','));
+  assert.ok(deny.includes(want), deny.join(','));
 });
 
 test('writeManaged with no bound port writes deny rules but no hook entries', () => {

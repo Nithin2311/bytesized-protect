@@ -150,7 +150,8 @@ test('writes to an ancestor of the user-level settings are denied', () => {
 
 test('writes to the workspace root or anything above it are denied', () => {
   assert.equal(decide(ev('Bash', { command: 'rm -rf ..' }), store, root).deny, true);
-  assert.equal(decide(ev('Bash', { command: `rm -rf ${path.dirname(root)}` }), store, root).deny, true);
+  // forward slashes: in Bash (Git Bash too) an unquoted backslash is an escape, so C:\x is not a path
+  assert.equal(decide(ev('Bash', { command: `rm -rf ${path.dirname(root).split(path.sep).join('/')}` }), store, root).deny, true);
   assert.equal(decide(ev('Bash', { command: 'ls ..' }), store, root).deny, false);
 });
 
