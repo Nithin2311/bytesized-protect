@@ -17,7 +17,16 @@ export function OUR_URL_PREFIX(port: number): string {
  * refuses the call instead of answering "no opinion" for a project it does not know.
  */
 export function rootToken(root: string): string {
-  return crypto.createHash('sha256').update(path.resolve(root)).digest('hex').slice(0, 16);
+  // One token per folder, however it is spelled: real path (symlinks, Windows 8.3 short names),
+  // lowercased where the file system ignores case (Windows, macOS).
+  let p = path.resolve(root);
+  try {
+    p = fs.realpathSync.native(p);
+  } catch {
+    // folder missing: hash the spelling we were given
+  }
+  if (process.platform === 'win32' || process.platform === 'darwin') p = p.toLowerCase();
+  return crypto.createHash('sha256').update(p).digest('hex').slice(0, 16);
 }
 
 const OUR_URL_RE = /^http:\/\/127\.0\.0\.1:\d+\/(pretooluse|permissiondenied)(\/[0-9a-f]{16})?$/;

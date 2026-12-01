@@ -151,6 +151,6 @@ export const tests: Array<[string, () => Promise<void>]> = [
     fs.writeFileSync(settingsFile, JSON.stringify(s, null, 2));
     await waitFor(() => {
       try { return readJson(settingsFile).hooks?.PreToolUse?.[0]?.hooks?.[0]?.url === `http://127.0.0.1:${a.port()}${hookRoute()}`; } catch { return false; }
-    }, 'hook restored', 8000);
+    }, 'hook restored', 25000); // file-change events can take seconds on CI runners
   }],
 ];

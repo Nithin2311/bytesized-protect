@@ -218,6 +218,19 @@ test('F5 finding: a folder with a permissive child gets no bare folder rule (Cla
   assert.ok(deny.includes('Read(/data/raw/a.csv)'));
 });
 
+test('rootToken is the same for every spelling of one folder (case, symlink)', () => {
+  const real = fs.mkdtempSync(path.join(os.tmpdir(), 'protect-tok-'));
+  if (process.platform === 'win32' || process.platform === 'darwin') {
+    assert.equal(rootToken(real.toUpperCase()), rootToken(real.toLowerCase()), 'case-insensitive file system');
+  }
+  if (process.platform !== 'win32') {
+    const link = `${real}-link`;
+    fs.symlinkSync(real, link);
+    assert.equal(rootToken(link), rootToken(real), 'symlinked spelling');
+  }
+  assert.notEqual(rootToken(real), rootToken(path.join(real, 'sub')));
+});
+
 test('path deny rules are written only while the hook is offline', () => {
   const { root, store } = fixture();
   store.set('.env', 'blocked');
